@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Prêmio Confirmado</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #0f9b0f, #056608);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .box {
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 420px;
+      margin: auto;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .valor {
+      font-size: 40px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+    button {
+      background: #ffd700;
+      color: black;
+      border: none;
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ffcc00;
+    }
+    .small {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="conteudo">
+  <!-- Conteúdo será inserido via JavaScript -->
+</div>
+
+<script>
+  const conteudo = document.getElementById("conteudo");
+  const jaCaiu = localStorage.getItem("pegadinha100");
+
+  if (!jaCaiu) {
+    // PRIMEIRA VEZ
+    conteudo.innerHTML = `
+      <h1>🎉 Parabéns!</h1>
+      <p>Você foi selecionado(a) em nosso sistema</p>
+      <div class="valor">R$ 100,00</div>
+      <p>Clique abaixo para resgatar seu prêmio</p>
+      <button onclick="revelarPegadinha()">RESGATAR AGORA</button>
+      <div class="small">Promoção válida por tempo limitado</div>
+    `;
+  } else {
+    // SEGUNDA VEZ EM DIANTE
+    conteudo.innerHTML = `
+      <h1>😄 Pegadinha!</h1>
+      <p>Você já caiu nessa uma vez.</p>
+      <p>Não tem prêmio, não tem vírus…</p>
+      <p>Só zoeira 😄</p>
+      <div class="small">Agora pode rir</div>
+    `;
+  }
+
+  function revelarPegadinha() {
+    localStorage.setItem("pegadinha100", "true");
+    conteudo.innerHTML = `
+      <h1>😂 PEGADINHA!</h1>
+      <p>Calma… não tem R$100.</p>
+      <p>Não tem vírus.</p>
+      <p>Você só caiu numa zoeira 😄</p>
+      <div class="small">Atualize a página para ver o que acontece</div>
+    `;
+  }
+</script>
+
+</body>
+</html>
